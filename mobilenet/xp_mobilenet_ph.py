@@ -20,8 +20,6 @@ from peepholelib.models.svd_fns import linear_svd, conv2d_toeplitz_svd
 # datasets
 from peepholelib.datasets.cifar100 import Cifar100
 from peepholelib.datasets.parsedDataset import ParsedDataset 
-from peepholelib.datasets.functional.parsers import from_dataset
-from peepholelib.datasets.functional.samplers import random_subsampling 
 
 # corevecs
 from peepholelib.coreVectors.coreVectors import CoreVectors
@@ -31,16 +29,13 @@ from peepholelib.coreVectors.dimReduction.svds import linear_svd_projection, con
 from peepholelib.peepholes.parsers import trim_corevectors
 from peepholelib.peepholes.classifiers.tgmm import GMM as tGMM 
 from peepholelib.peepholes.peepholes import Peepholes
-from peepholelib.models.viz import viz_singular_values_2
 from peepholelib.utils.viz_empp import *
 
 if __name__ == "__main__":
         use_cuda = torch.cuda.is_available()
-        #device = torch.device(auto_cuda('utilization')) if use_cuda else torch.device("cpu")
-        device = torch.device('cuda:1') 
+        device = torch.device(auto_cuda('utilization')) if use_cuda else torch.device("cpu")
         torch.cuda.empty_cache()
 
-        #device = torch.device("cpu")
         print(f"Using {device} device")
 
         #--------------------------------

@@ -6,8 +6,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 # python stuff
 from time import time
 from functools import partial
-import random
-
 
 # torch stuff
 import torch

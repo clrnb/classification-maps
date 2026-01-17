@@ -36,10 +36,7 @@ from peepholelib.scores.protoclass import conceptogram_protoclass_score as proto
 
 if __name__ == "__main__":
         use_cuda = torch.cuda.is_available()
-        # device = torch.device(auto_cuda('utilization')) if use_cuda else torch.device("cpu")
-        # torch.cuda.empty_cache()
-        device  = torch.device('cuda:2')
-        #device = torch.device("cpu")
+        device = torch.device(auto_cuda('utilization')) if use_cuda else torch.device("cpu")
         print(f"Using {device} device")
 
         #--------------------------------
@@ -80,8 +77,6 @@ if __name__ == "__main__":
         n_cluster = 100
         features_cv_dim = 100
 
-        n_conceptograms = 2 
-        
         loaders = ['CIFAR100-train', 'CIFAR100-val', 'CIFAR100-test']
 
     #--------------------------------
